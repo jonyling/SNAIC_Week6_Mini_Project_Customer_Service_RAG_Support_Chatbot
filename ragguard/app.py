@@ -699,7 +699,9 @@ def launch(share: bool | None = None, offline: bool | None = None,
     from . import fullrun
     controller.results = fullrun.load_saved_results() or controller.results
     import gradio as gr
-    gr.close_all()   # release any server left by a previous run so re-running this cell is safe
+    # Gradio 4/5: close_all exists; some installs/stubs omit it — don't crash relaunch.
+    if hasattr(gr, "close_all"):
+        gr.close_all()   # release any server left by a previous run so re-running this cell is safe
     app = build_app(controller)
     app.queue()      # enable streaming for the Run tab's progress log
     if share is None:

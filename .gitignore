@@ -34,3 +34,18 @@ Thumbs.db
 
 # SDD subagent-driven-development scratch ledger (local only)
 .superpowers/
+
+# Local laptop run outputs (do not overwrite Max FULL artefacts)
+artifacts_local/
+
+# Windows alternate-data-stream sidecars
+*:Zone.Identifier
+**:Zone.Identifier
+*Zone.Identifier
+
+# Office lock files
+~$*
+
+# Colab dump caches (keep checkpoints/results, skip gen cache)
+ragguard-Colab_data/gen_cache.json
+ragguard-Colab_data/cache/
